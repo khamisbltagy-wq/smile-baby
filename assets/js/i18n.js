@@ -67,7 +67,7 @@
       'price.ask': 'اسأل عن السعر',
       'order.short': 'اطلب',
       'order.unavailable': 'مش متاح دلوقتي',
-      'demo.banner': 'نسخة عرض: قاعدة البيانات لسه مش متوصلة، فالقائمة فاضية. اربط المشروع عشان الأصناف تظهر.',
+      'demo.banner': 'النسخة دي لسه مش موصولة بقاعدة البيانات. القائمة هتفضل فاضية لحد ما تربط المشروع (الخطوات في README).',
       'lang.switch': 'English'
     },
     en: {
@@ -133,7 +133,7 @@
       'price.ask': 'Ask for price',
       'order.short': 'Order',
       'order.unavailable': 'Out of stock',
-      'demo.banner': 'Preview build: the database is not connected yet, so the range is empty. Connect the project to publish your items.',
+      'demo.banner': 'This build is not connected to the database yet, so the range is empty. Connect the project to publish your items.',
       'lang.switch': 'العربية'
     }
   };
