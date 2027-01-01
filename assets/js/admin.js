@@ -116,19 +116,43 @@
 
   /* ---------------- شاشات قبل الدخول ---------------- */
   function renderConnect() {
-    document.body.innerHTML = '<div class="auth"><div class="auth__card">' +
+    const step = (n, title, body) =>
+      '<div class="setup2__step"><div class="setup2__n">' + n + '</div><div><h4>' + title + '</h4>' + body + '</div></div>';
+    document.body.innerHTML = '<div class="auth"><div class="auth__card auth__card--wide">' +
       brandHTML() +
       '<h2>قاعدة البيانات لسه مش متوصلة</h2>' +
-      '<p class="lead">الموقع شغال، بس لوحة الإدارة محتاجة مشروع Supabase بتاعك عشان البيانات تتخزن وتتحمي.</p>' +
-      '<div class="setup" style="margin-top:18px">' +
-      '<ol>' +
-      '<li>اعمل حساب مجاني على <bdi>supabase.com</bdi> واعمل مشروع جديد.</li>' +
-      '<li>من <b>SQL Editor</b> شغّل ملف <code>supabase/schema.sql</code> اللي في المشروع.</li>' +
-      '<li>من <b>Settings → API</b> خد <code>Project URL</code> و<code>anon public key</code> وحطهم في <code>assets/js/config.js</code></li>' +
-      '<li>سجّل دخول بحسابك من صفحة الدخول، وبعدها فعّل حسابك كمدير بالكود اللي هيظهرلك.</li>' +
-      '</ol>' +
-      '<div class="alert alert--warn">' + A.icon('lock', 18) + '<span>مفتاح anon آمن إنه يبان في الكود: الصلاحيات محمية على مستوى قاعدة البيانات نفسها، ومحدش بيشوف المخزون أو الحسابات غيرك.</span></div>' +
+      '<p class="lead">الموقع شغال، بس لوحة الإدارة محتاجة مكان تحفظ فيه المخزون والحسابات. بنستخدم Supabase، وده مجاني ومش محتاج كارت. الخطوات دي مرة واحدة بس، وبتاخد حوالي ١٠ دقايق.</p>' +
+      '<div class="setup2">' +
+      step('1', 'اعمل حساب ومشروع على Supabase',
+        '<p>افتح <bdi>supabase.com</bdi> ودوس <bdi><b>Start your project</b></bdi>، وسجّل بحساب جوجل بتاعك.</p>' +
+        '<p>بعدين <bdi><b>New project</b></bdi>: اسم زي <code>smile-baby</code> وكلمة سر لقاعدة البيانات احفظها في مكان آمن، ومنطقة قريبة لمصر زي <code>Frankfurt</code>، واستنى دقيقة لحد ما يخلص.</p>') +
+      step('2', 'شغّل ملف الجداول',
+        '<p>من القائمة اللي على الشمال افتح <b>SQL Editor</b> وبعدها <b>New query</b></p>' +
+        '<p>افتح ملف <code>supabase/schema.sql</code> من ملفات المشروع، اختار كله (<code>Ctrl+A</code>) وانسخه، والصقه في الصفحة، ودوس <b>Run</b>.</p>' +
+        '<p class="hint">لو ظهر <bdi><b>Success. No rows returned</b></bdi> يبقى تمام. الملف آمن لو شغلته أكتر من مرة.</p>') +
+      step('3', 'حط المفتاحين في الإعدادات',
+        '<p>من <b>Settings</b> وبعدها <b>API</b>: هتلاقي <code>Project URL</code> و<code>anon public key</code></p>' +
+        '<p>افتح ملف <code>assets/js/config.js</code> وحطهم مكان <code>url</code> و<code>anonKey</code>.</p>' +
+        '<p class="hint">مفتاح <code>anon</code> مش سر، ومن حقه يبان في كود الموقع. الحماية في قاعدة البيانات نفسها.</p>') +
+      step('4', 'اعمل حساب الدخول بتاعك',
+        '<p>من Supabase: <b>Authentication</b> ثم <b>Users</b> وبعدها <b>Add user</b> ثم <bdi><b>Create new user</b></bdi>. حط إيميلك وكلمة سر، وعلّم على <bdi><b>Auto Confirm User</b></bdi>.</p>' +
+        '<p>بعد كده اعمل تحديث للصفحة دي، وسجّل دخول بنفس الإيميل وكلمة السر.</p>') +
+      step('5', 'فعّل حسابك كمدير',
+        '<p>أول ما تسجل دخول، الصفحة هتقولك إن الحساب لسه مش مفعّل، وهتعرض سطر جاهز فيه إيميلك. شغّله في <b>SQL Editor</b> وبعدها اعمل تحديث.</p>' +
+        '<pre class="sql">select public.grant_admin(\'your@email.com\');</pre>') +
+      step('6', 'اقفل التسجيل',
+        '<p>من <b>Authentication</b> ثم <b>Sign In / Providers</b> اقفل <bdi><b>Allow new users to sign up</b></bdi>. كده محدش غيرك يقدر يعمل حساب.</p>') +
       '</div>' +
+      '<div class="alert alert--info" style="margin-top:18px">' + A.icon('lock', 18) +
+      '<span>بعد كل ده: المخزون والحسابات والموظفين مش بيشوفهم غيرك. مفيش أي حاجة خاصة بتظهر في الصفحة العامة.</span></div>' +
+      '<div class="setup2__help">' +
+      '<b>لو حصلت مشكلة:</b>' +
+      '<ul>' +
+      '<li><b>مش لاقي Settings؟</b> دوّر على أيقونة الترس آخر القائمة اللي على الشمال.</li>' +
+      '<li><b>نسيت كلمة سر قاعدة البيانات؟</b> مش مشكلة، الموقع مش محتاجها، وممكن تعملها من جديد من Settings ثم Database.</li>' +
+      '<li><b>لسه بتشوف الشاشة دي بعد ما حطيت المفتاحين؟</b> اتأكد إن الملف اتحفظ، واعمل تحديث للصفحة بـ<code>Ctrl+Shift+R</code>.</li>' +
+      '<li><b>الموقع فضل فاضي؟</b> ده طبيعي، لأن الأصناف بتتضاف من لوحة الإدارة بعد ما تدخل.</li>' +
+      '</ul></div>' +
       '<div class="auth__foot"><a href="../index.html">← رجوع للموقع</a></div>' +
       '</div></div>';
   }

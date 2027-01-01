@@ -30,6 +30,8 @@
       'products.all': 'كل الأصناف',
       'products.search': 'دوّر على صنف…',
       'products.count': 'صنف',
+      'products.empty.eyebrow': 'قريبًا',
+      'products.empty.secondary': 'إزاي تطلب',
       'products.empty.title': 'القائمة بتتجهز',
       'products.empty.sub': 'بنضيف الأصناف والكميات هنا أول ما تكون جاهزة. عايز تعرف المتاح دلوقتي؟ كلّمنا.',
       'products.empty.cta': 'كلّمنا على واتساب',
@@ -67,7 +69,7 @@
       'price.ask': 'اسأل عن السعر',
       'order.short': 'اطلب',
       'order.unavailable': 'مش متاح دلوقتي',
-      'demo.banner': 'النسخة دي لسه مش موصولة بقاعدة البيانات. القائمة هتفضل فاضية لحد ما تربط المشروع (الخطوات في README).',
+      'demo.banner': 'النسخة دي لسه مش موصولة بقاعدة البيانات — القائمة هتفضل فاضية لحد ما تربط المشروع.',
       'lang.switch': 'English'
     },
     en: {
@@ -96,6 +98,8 @@
       'products.all': 'Everything',
       'products.search': 'Search the range…',
       'products.count': 'items',
+      'products.empty.eyebrow': 'Coming soon',
+      'products.empty.secondary': 'How to order',
       'products.empty.title': 'The range is being prepared',
       'products.empty.sub': 'Products and quantities will appear here as soon as they are ready. Want to know what we have today? Message us.',
       'products.empty.cta': 'Message us on WhatsApp',

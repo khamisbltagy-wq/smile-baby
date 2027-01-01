@@ -54,6 +54,8 @@
     emptyState.hidden = all.length > 0;
     tools.hidden = all.length === 0;
     grid.hidden = all.length === 0;
+    const sync = document.getElementById('sync');
+    if (sync) sync.parentElement.hidden = all.length === 0;
     if (!all.length) { grid.innerHTML = ''; return; }
     grid.innerHTML = rows.length ? rows.map(card).join('')
       : '<div class="empty"><b>' + T('products.noresults') + '</b></div>';
