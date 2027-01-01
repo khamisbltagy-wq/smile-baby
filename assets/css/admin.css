@@ -194,7 +194,9 @@ textarea { min-height: 78px; resize: vertical; }
 .alert--info { background: var(--brand-soft); color: var(--brand-2); }
 .setup { display: grid; gap: 14px; }
 .setup ol { margin: 0; padding-inline-start: 20px; display: grid; gap: 10px; font-size: .9rem; color: var(--ink-2); }
-.setup code { background: #F6F0EE; padding: 2px 6px; border-radius: 6px; font-size: .82rem; direction: ltr; display: inline-block; }
+.setup li { line-height: 1.9; }
+.setup b, .setup code { unicode-bidi: isolate; }
+.setup code { background: #F6F0EE; padding: 2px 6px; border-radius: 6px; font-size: .82rem; direction: ltr; unicode-bidi: isolate; display: inline-block; }
 pre.sql { white-space: pre-wrap; word-break: break-all; background: #241419; color: #FFE9EE; padding: 14px; border-radius: 12px; overflow-x: auto; font-size: .78rem; direction: ltr; text-align: left; }
 
 /* ---------- توست ---------- */

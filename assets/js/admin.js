@@ -122,9 +122,9 @@
       '<p class="lead">الموقع شغال، بس لوحة الإدارة محتاجة مشروع Supabase بتاعك عشان البيانات تتخزن وتتحمي.</p>' +
       '<div class="setup" style="margin-top:18px">' +
       '<ol>' +
-      '<li>اعمل حساب مجاني على supabase.com واعمل مشروع جديد.</li>' +
+      '<li>اعمل حساب مجاني على <bdi>supabase.com</bdi> واعمل مشروع جديد.</li>' +
       '<li>من <b>SQL Editor</b> شغّل ملف <code>supabase/schema.sql</code> اللي في المشروع.</li>' +
-      '<li>من <b>Settings → API</b> خد <code>Project URL</code> و<code>anon public key</code> وحطهم في <code>assets/js/config.js</code>.</li>' +
+      '<li>من <b>Settings → API</b> خد <code>Project URL</code> و<code>anon public key</code> وحطهم في <code>assets/js/config.js</code></li>' +
       '<li>سجّل دخول بحسابك من صفحة الدخول، وبعدها فعّل حسابك كمدير بالكود اللي هيظهرلك.</li>' +
       '</ol>' +
       '<div class="alert alert--warn">' + A.icon('lock', 18) + '<span>مفتاح anon آمن إنه يبان في الكود: الصلاحيات محمية على مستوى قاعدة البيانات نفسها، ومحدش بيشوف المخزون أو الحسابات غيرك.</span></div>' +
